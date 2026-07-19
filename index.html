@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Написать сообщение</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--tg-theme-bg-color, #ffffff);
+      color: var(--tg-theme-text-color, #000000);
+      padding: 16px;
+      margin: 0;
+    }
+    h3 {
+      margin-top: 0;
+    }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-sizing: border-box;
+      font-family: inherit;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <h3>Напиши сообщение</h3>
+  <textarea id="msg" placeholder="Твой текст..."></textarea>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    tg.MainButton.setText("Отправить");
+    tg.MainButton.show();
+
+    tg.MainButton.onClick(() => {
+      const text = document.getElementById('msg').value.trim();
+      if (!text) {
+        tg.showAlert("Введи текст сообщения");
+        return;
+      }
+      tg.sendData(text);
+    });
+  </script>
+</body>
+</html>
